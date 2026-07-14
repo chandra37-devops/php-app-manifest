@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: cont1
-        image: chandra123devops/php:appimage
+        image: chandra123devops/phpapp:appimage
         ports:
         - containerPort: 80
 
