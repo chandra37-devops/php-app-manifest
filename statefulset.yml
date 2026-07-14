@@ -32,21 +32,24 @@ spec:
             cpu: "100m"
           limits:
             memory: "256Mi"
-            cpu: "200"
+            cpu: "200m"
 
-        #volumemount integration
-        volumeMounts:
-        - name: pvc-1
-          mountPath: /var/lib/mysql
+       volumeMounts:
+            - name: mysql-data
+              mountPath: /usr/share/nginx/html/
 
-       #volume claim template integration
   volumeClaimTemplates:
-  - metadata:
-      name: pvc-1
-    spec:
-      accessModes:
-        - ReadWriteOnce
-      storageClassName: gp2
-      resources:
-        requests:
-          storage: 2Gi
+    - metadata:
+        name: mysql-data
+
+      spec:
+        accessModes:
+          - ReadWriteOnce
+
+        storageClassName: gp2
+
+        resources:
+          requests:
+            storage: 2Gi
+
+        
